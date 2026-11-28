@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" prefix(dp);
 
 @theme{
     --color-primary-50: #ecf7ff;
