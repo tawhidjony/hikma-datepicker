@@ -1,88 +1,126 @@
-# hikma-datepicker - A Simple and Flexible React Datepicker Component
+# @devfyit/datepicker
 
-![NPM Version](https://img.shields.io/npm/v/hikma-datepicker)
-![License](https://img.shields.io/npm/l/hikma-datepicker)
+![NPM Version](https://img.shields.io/npm/v/@devfyit/datepicker)
+![License](https://img.shields.io/npm/l/@devfyit/datepicker)
 
-## Description
-**hikma-datepicker** is a lightweight and flexible date picker reusable component, designed for easy integration into web applications. Customize date formats, styles, and locales effortlessly.
+Lightweight, accessible React date and date-range picker components with isolated styles and full TypeScript support.
 
-
-|Datepicker|Datepicker Range|
-|:-:|:-:|
-|![Datepicker](./src/assets/datepicker.png)|![Datepicker Range](./src/assets/datepicker_range.png)|
+| DatePicker | DatePickerRange |
+| :-: | :-: |
+| ![DatePicker](./src/assets/datepicker.png) | ![DatePickerRange](./src/assets/datepicker_range.png) |
 
 ## Features
-- Simple and lightweight date picker.
-- Fully customizable date formats and themes.
-- Compatible with Reactjs JavaScript & Typescript.
+
+- **Single & Range Selection** — `DatePicker` and `DatePickerRange` out of the box.
+- **Zero Style Conflicts** — Precompiled Tailwind CSS v4 utilities scoped with the `dp:` prefix.
+- **Customizable** — Flexible date format tokens, custom class overrides, and CSS variable theming.
+- **TypeScript Ready** — Shipped with full `.d.ts` type definitions and `forwardRef` support.
 
 ## Installation
 
-Install the package via NPM:
-
 ```bash
-npm install hikma-datepicker
+npm install @devfyit/datepicker
+# or
+yarn add @devfyit/datepicker
+# or
+pnpm add @devfyit/datepicker
+# or
+bun add @devfyit/datepicker
 ```
 
-Install the package via YARN:
+## Usage
 
-```bash
-yarn hikma-datepicker
-```
-Example :
-```
-import { UiDatepicker } from "hikma-datepicker";
-import 'hikma-datepicker/dist/index.css';
+Import the stylesheet once in your app entry (or component) and render `DatePicker` or `DatePickerRange`.
 
-const Example = () => {
+### Single Date (`DatePicker`)
+
+```tsx
+import { DatePicker } from "@devfyit/datepicker";
+import "@devfyit/datepicker/dist/index.css";
+
+export default function Example() {
   return (
-   <UiDatepicker 
-        disablePastDates={true} 
-        dateFormat='dd-MM-yyyy' 
-        onChange={(e) => alert(JSON.stringify(e))} 
-   />
+    <DatePicker
+      title="Booking Date"
+      name="bookingDate"
+      placeholder="Select a date"
+      dateFormat="dd-MM-yyyy"
+      disablePastDates
+      onChange={(date) => console.log("Selected:", date)}
+    />
   );
-};
-```
-
-Example with Tailwindcss :
-```
-import { UiDatepicker } from "hikma-datepicker";
-
-const Example = () => {
-  return (
-   <UiDatepicker 
-        disablePastDates={true} 
-        dateFormat='dd-MM-yyyy' 
-        onChange={(e) => alert(JSON.stringify(e))} 
-   />
-  );
-};
-```
-Configuration with Tailwindcss for change your won color :
-```
-module.exports = {
-  content: ["./src/**/*.{js,jsx,ts,tsx}"],  // Watch only the src folder
-  theme: {
-    extend: {
-      colors: {
-        primary: {
-          50: "#f4f1ff",
-          100: "#ebe5ff",
-          200: "#d7cfff",
-          300: "#bba8ff",
-          400: "#9b77ff",
-          500: "#7d40ff",
-          600: "#6f19ff",
-          700: "#6207fa",
-          800: "#5206d1",
-          900: "#4507ac",
-          950: "#270075",
-        },
-      },
-    },
-  },
-  plugins: [],
 }
 ```
 
+### Date Range (`DatePickerRange`)
+
+```tsx
+import { DatePickerRange } from "@devfyit/datepicker";
+import "@devfyit/datepicker/dist/index.css";
+
+export default function RangeExample() {
+  return (
+    <DatePickerRange
+      title="Stay Period"
+      name="stayPeriod"
+      placeholder="Select date range"
+      dateFormat="MMM dd, yyyy"
+      disablePastDates
+      onChange={(range) => console.log("Range:", range.start, range.end)}
+    />
+  );
+}
+```
+
+## Props
+
+### Shared Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `dateFormat` | `string` | `"MM/dd/yyyy"` | Output format (`dd`, `MM`, `MMM`, `MMMM`, `yy`, `yyyy`). |
+| `placeholder` | `string` | `"Select date"` | Input placeholder text. |
+| `title` | `string` | `""` | Optional `<label>` text rendered above the input. |
+| `name` | `string` | `""` | Input `name` and `id` attribute. |
+| `disablePastDates` | `boolean` | `false` | Disables dates earlier than today. |
+| `fullWidth` | `boolean` | `false` | Stretches container to `100%` width. |
+| `errors` | `boolean` | `false` | Applies error border styling to the input. |
+| `className` | `string` | — | Custom classes merged onto the `<input>` element. |
+| `todayDateStyle` | `string` | — | Custom classes for today's calendar cell. |
+| `selectedStyle` | `string` | — | Custom classes for selected calendar cell(s). |
+
+### Component-Specific Props
+
+| Component | `value` | `onChange` / `register.onChange` |
+| :--- | :--- | :--- |
+| `DatePicker` | `string` | `(value: string \| null) => void` |
+| `DatePickerRange` | `{ start: string \| null; end: string \| null }` | `(value: DateRangeValue) => void` |
+
+### Supported `dateFormat` Tokens
+
+| Token | Output Example | Description |
+| :--- | :--- | :--- |
+| `dd` | `05` | Two-digit day of the month |
+| `MM` | `01` | Two-digit month (`01`–`12`) |
+| `MMM` | `Jan` | Short month name |
+| `MMMM` | `January` | Full month name |
+| `yy` | `26` | Two-digit year |
+| `yyyy` | `2026` | Four-digit year |
+
+## Theme Customization
+
+Override the `--dp-color-primary-*` CSS variables in your global stylesheet to match your brand palette:
+
+```css
+:root {
+  --dp-color-primary-200: #d7cfff;
+  --dp-color-primary-400: #9b77ff;
+  --dp-color-primary-500: #7d40ff;
+  --dp-color-primary-600: #6f19ff;
+  --dp-color-primary-900: #4507ac;
+}
+```
+
+## License
+
+ISC
